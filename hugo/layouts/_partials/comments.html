@@ -1,0 +1,11 @@
+{{- with site.Config.Services.Disqus.Shortname }}
+{{- if ne $.Params.comments false }}
+<section class="block comments" id="comments" data-disqus="{{ . }}" data-url="{{ $.Permalink }}" data-id="{{ $.RelPermalink }}" data-title="{{ $.Title }}">
+  <h2 class="block-title">Comments</h2>
+  <button class="btn" type="button">Show comments</button>
+  <p class="where">Comments load from Disqus, which sets its own cookies.</p>
+  <div id="disqus_thread"></div>
+  <noscript><p>Comments need JavaScript.</p></noscript>
+</section>
+{{- end }}
+{{- end }}

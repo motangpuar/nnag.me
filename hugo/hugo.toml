@@ -39,6 +39,10 @@ disableKinds = ["taxonomy", "term"]
   url = "/cv.pdf"
   weight = 60
 
+# Comments on projects and posts. Empty turns them off. "comments: false" in a page hides them there.
+[services.disqus]
+  shortname = "ymarselino-dpdns-org"
+
 [outputs]
   home = ["html", "rss"]
   section = ["html"]

@@ -84,3 +84,33 @@ document.querySelectorAll('.ref-item').forEach((el, i) => {
 document.querySelectorAll('.cite-link').forEach((el) => {
   if (numbers[el.dataset.ref]) el.textContent = `[${numbers[el.dataset.ref]}]`;
 });
+
+// Load Disqus when the reader asks for it, or follows a link to a comment.
+const comments = document.querySelector('.comments');
+if (comments) {
+  const { disqus, url, id, title } = comments.dataset;
+  const button = comments.querySelector('button');
+  const note = comments.querySelector('.where');
+  const load = () => {
+    button.disabled = true;
+    button.textContent = 'Loading comments…';
+    window.disqus_config = function () {
+      this.page.url = url;
+      this.page.identifier = id;
+      this.page.title = title;
+    };
+    const script = document.createElement('script');
+    script.src = `https://${disqus}.disqus.com/embed.js`;
+    script.dataset.timestamp = Date.now();
+    script.onload = () => { button.remove(); note.remove(); };
+    script.onerror = () => {
+      script.remove();
+      button.disabled = false;
+      button.textContent = 'Try again';
+      note.textContent = 'Comments did not load. A content blocker may have stopped Disqus.';
+    };
+    document.body.append(script);
+  };
+  button.addEventListener('click', load);
+  if (/^#comment(s$|-\d+)/.test(location.hash)) load();
+}

@@ -41,6 +41,14 @@ Career, education, papers and smaller tools are lists in `hugo/data/`.
 - `{{< pipeline >}}` shows the graphic from `hugo/data/pipeline.yaml`
 - `![Alt text](image.png "Caption")`. Add `; width=480` to the caption to limit the width.
 
+## Comments
+
+Projects and posts have a "Show comments" button that loads Disqus. A link to a comment loads it at once.
+
+- `shortname` under `[services.disqus]` in `hugo/hugo.toml` names the Disqus site. Empty turns comments off.
+- `comments: false` in a page hides them there.
+- Moderate at https://ymarselino-dpdns-org.disqus.com/admin/
+
 ## Deploy
 
 1. Copy `ansible/inventory/hosts.example.yml` to `hosts.yml` and set the host.

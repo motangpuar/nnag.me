@@ -234,6 +234,10 @@ figcaption { font: 400 .85rem/1.5 var(--sans); color: var(--soft); margin-top: .
 .ref-list { font-size: 1rem; } .ref-list .ref-heading { font-size: 1.35rem; } .ref-item { margin-top: .4rem; }
 .prose .pipeline ol { grid-template-columns: repeat(3, 1fr); row-gap: 1.75rem; }
 @media (max-width: 899px) { .prose .pipeline ol { grid-template-columns: 1fr; row-gap: 0; } }
+.comments { max-width: 50rem; margin: 3rem auto 0; }
+.comments .where { margin-top: .7rem; }
+/* Without this, browsers paint the Disqus frame white in dark mode. */
+#disqus_thread { color-scheme: light; }
 .next { margin-top: 1rem; }
 
 dialog.lightbox { border: 0; padding: 0; background: #fff; max-width: 96vw; max-height: 94vh; }
@@ -269,4 +273,4 @@ dialog.lightbox::backdrop { background: rgb(0 0 0 / .8); }
 }
 @keyframes rule { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; } }
-@media print { .nav, .utility, .next, .footer, .toc { display: none; } }
+@media print { .nav, .utility, .next, .comments, .footer, .toc { display: none; } }

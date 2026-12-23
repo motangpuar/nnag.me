@@ -16,6 +16,7 @@
     {{- if $toc }}<aside class="toc"><h2>In this article</h2>{{ .TableOfContents }}</aside>{{ end }}
     <div class="prose">{{ .Content }}</div>
   </div>
+  {{ partial "comments.html" . }}
 </article>
 {{- with where (where site.RegularPages "Section" .Section).ByWeight "RelPermalink" "ne" .RelPermalink }}
 <section class="wrap block next">
