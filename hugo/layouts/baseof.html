@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
   <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+  {{- with site.Params.umami }}{{ if .websiteID }}
+  <script defer src="{{ .scriptURL }}" data-website-id="{{ .websiteID }}" data-domains="{{ (urls.Parse site.BaseURL).Hostname }}"></script>
+  {{- end }}{{ end }}
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:title" content="{{ .Title | default site.Title }}">
   <meta property="og:description" content="{{ $desc }}">
