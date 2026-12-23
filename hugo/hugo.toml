@@ -6,7 +6,7 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  brand = "ymarselino"   # name shown in the header
+  brand = "Yosafat Marselino"   # name shown in the header
   author = "Yosafat Marselino"
   role = "Cloud Infrastructure Engineer"
   location = "Taipei, Taiwan"
