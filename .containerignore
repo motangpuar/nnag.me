@@ -1,0 +1,6 @@
+*
+!hugo
+!caddy
+hugo/public
+hugo/resources
+**/*.swp

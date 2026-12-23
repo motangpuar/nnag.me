@@ -1,0 +1,5 @@
+<ul class="tools">
+  {{- range hugo.Data.tools }}
+  <li><a href="{{ .url }}"><strong>{{ .name }}</strong><span>{{ .what }}</span><em>{{ .tech }}</em></a></li>
+  {{- end }}
+</ul>

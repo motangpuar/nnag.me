@@ -1,6 +1,7 @@
-public/
-resources/
+hugo/public/
+hugo/resources/
+hugo/hugo_stats.json
 .hugo_build.lock
-hugo_stats.json
+ansible/inventory/hosts.yml
 *.bak
 *.swp

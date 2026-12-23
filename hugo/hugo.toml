@@ -1,0 +1,62 @@
+baseURL = "https://ymarselino.dpdns.org/"
+locale = "en-us"
+title = "Yosafat Marselino"
+enableRobotsTXT = true
+# Tag pages listed one project each, so the site does not build them.
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  brand = "Yosafat Marselino"   # name shown in the header
+  author = "Yosafat Marselino"
+  role = "Cloud Infrastructure Engineer"
+  location = "Taipei, Taiwan"
+  description = "Cloud infrastructure engineer in Taipei. Kubernetes platforms, automated testing for 5G networks, and open source tools."
+  intro = "I build Kubernetes platforms, test pipelines and bare metal provisioning, mostly for telecom networks. I work at Techmeister and live in Taipei."
+  # portrait = "img/portrait.png"   # in assets/. Uncomment to show the portrait.
+  email = "ninoagus@protonmail.com"
+  github = "https://github.com/motangpuar"
+  linkedin = "https://www.linkedin.com/in/yosafat-marselino-739235a7"
+
+# "Writing" joins the menu by itself once a post has draft: false.
+[[menus.main]]
+  name = "Projects"
+  pageRef = "/projects"
+  weight = 10
+[[menus.main]]
+  name = "Career"
+  url = "/about/#career"
+  weight = 30
+[[menus.main]]
+  name = "Papers"
+  url = "/about/#papers"
+  weight = 40
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 50
+[[menus.main]]
+  name = "CV"
+  url = "/cv.pdf"
+  weight = 60
+
+# Comments on projects and posts. Empty turns them off. "comments: false" in a page hides them there.
+[services.disqus]
+  shortname = "ymarselino-dpdns-org"
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"]
+
+[imaging]
+  quality = 82
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+[markup.goldmark.parser.attribute]
+  block = true
+  title = true
+[markup.highlight]
+  noClasses = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2

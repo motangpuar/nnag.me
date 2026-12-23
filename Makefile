@@ -1,38 +1,35 @@
-HUGO        := hugo
-PUBLIC_DIR  := /var/www/portfolio/public
-SITE_URL    := https://nnag.duckdns.org
+HUGO_IMAGE := ghcr.io/gohugoio/hugo:v0.162.1
+IMAGE      := localhost/personal-blog
+PORT       ?= 1313
+HUGO       := podman run --rm --userns=keep-id --user $(shell id -u):$(shell id -g) \
+              --security-opt label=disable -e HUGO_CACHEDIR=/tmp/hugo \
+              -v $(CURDIR)/hugo:/project -w /project
+ANSIBLE    := cd ansible && uvx --from ansible-core ansible-playbook
 
-.PHONY: all build dev clean deploy init
+.PHONY: help dev check image serve stop deploy teardown clean
+help: ## List the commands
+	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 12
 
-all: build
+dev: ## Live preview with drafts at http://localhost:1313
+	$(HUGO) --name personal-blog-dev -p 127.0.0.1:$(PORT):1313 $(HUGO_IMAGE) server --bind 0.0.0.0 --port 1313 --baseURL http://localhost:$(PORT)/ --appendPort=false --buildDrafts --poll 700ms --renderToMemory
 
-## Build site into PUBLIC_DIR
-build:
-	$(HUGO) --minify
+check: ## Build the site and fail on any warning
+	$(HUGO) --network none $(HUGO_IMAGE) --minify --panicOnWarning --renderToMemory
 
-## Local dev server with live reload
-dev:
-	$(HUGO) server --buildDrafts --port 1313
+image: ## Build the image that gets deployed
+	podman build -t $(IMAGE):latest .
 
-## Wipe Hugo build cache and public output
-clean:
-	rm -rf resources .hugo_build.lock
-	rm -rf $(PUBLIC_DIR)/*
+serve: image ## Run the deployed image at http://localhost:1313
+	podman run -d --rm --replace --name personal-blog -p 127.0.0.1:$(PORT):8080 $(IMAGE):latest
 
-## Full clean + build
-deploy: clean build
-	@echo [DONE] Site live at $(SITE_URL)
+stop: ## Stop local containers of this site
+	-podman stop --ignore personal-blog personal-blog-dev
 
-## First-time setup on a new machine
-init:
-	@which hugo > /dev/null 2>&1 || (echo [ERROR] hugo not found. Install it first. && exit 1)
-	@echo [PASS] hugo found
-	mkdir -p $(PUBLIC_DIR)
-	@echo [DONE] Run make build to deploy
+deploy: ## Build here, then run the site on the hosts in ansible/inventory/hosts.yml
+	$(ANSIBLE) playbooks/deploy.yml
 
-local-test:
-	podman run --rm -it   -v $(CURDIR):/src:z   -p 1313:1313   hugomods/hugo:exts-0.146.0   server --bind 0.0.0.0 --port 1313 --buildDrafts
+teardown: ## Remove the site from those hosts
+	$(ANSIBLE) playbooks/teardown.yml
 
-serve: build
-	podman-compose down
-	podman-compose up -d
+clean: ## Delete local build output
+	rm -rf hugo/public hugo/resources hugo/hugo_stats.json hugo/.hugo_build.lock

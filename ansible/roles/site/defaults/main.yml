@@ -1,0 +1,5 @@
+---
+site_name: personal-blog
+site_port: 1313
+site_bind: 0.0.0.0
+site_unit_dir: "{{ ansible_facts.user_dir }}/.config/containers/systemd"

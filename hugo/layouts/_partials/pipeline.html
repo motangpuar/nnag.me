@@ -1,0 +1,22 @@
+{{- $icons := dict
+  "build"   `<path d="M10 22 32 11l22 11v21L32 54 10 43z"/><path d="M10 22l22 11 22-11M32 33v21"/>`
+  "request" `<path d="M16 9h22l10 10v36H16z"/><path d="M38 9v10h10"/><path class="a-lines" d="M23 29h18M23 37h18M23 45h11"/>`
+  "deploy"  `<rect x="10" y="12" width="44" height="12"/><rect class="a-b2" x="10" y="27" width="44" height="12"/><rect class="a-b3" x="10" y="42" width="44" height="12"/><path d="M16 18h4M16 33h4M16 48h4"/>`
+  "radio"   `<path d="M32 27 22 56M32 27l10 29M26 44h12"/><circle cx="32" cy="23" r="3"/><path class="a-w1" d="M24 31a11 11 0 0 1 0-16M40 15a11 11 0 0 1 0 16"/><path class="a-w2" d="M17 37a20 20 0 0 1 0-28M47 9a20 20 0 0 1 0 28"/>`
+  "measure" `<path d="M10 10v44h44"/><path class="a-bar" d="M20 54V38"/><path class="a-bar" d="M29 54V24"/><path class="a-bar" d="M38 54V31"/><path class="a-bar" d="M47 54V17"/>`
+  "report"  `<rect x="11" y="11" width="42" height="42"/><path class="a-tick" d="M21 33l8 8 15-18"/>` -}}
+<div class="pipeline" data-pipeline>
+  <ol>
+    {{- range $i, $s := hugo.Data.pipeline }}
+    <li>
+      <button type="button" aria-label="Show step {{ add $i 1 }}: {{ $s.name }}">
+        <svg viewBox="0 0 64 64" aria-hidden="true">{{ index $icons $s.icon | safeHTML }}</svg>
+        <span class="dot" aria-hidden="true"></span>
+      </button>
+      <h3>{{ $s.name }}</h3>
+      <p>{{ $s.text }}</p>
+    </li>
+    {{- end }}
+  </ol>
+  <button class="pipeline-toggle" type="button" hidden>Pause</button>
+</div>

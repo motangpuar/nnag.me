@@ -1,0 +1,5 @@
+<ul class="papers">
+  {{- range hugo.Data.papers }}
+  <li><h3><a href="{{ .url }}">{{ .title }}</a></h3><p class="where">{{ .venue }}, {{ .year }}</p></li>
+  {{- end }}
+</ul>
