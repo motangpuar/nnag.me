@@ -43,6 +43,11 @@ disableKinds = ["taxonomy", "term"]
 [services.disqus]
   shortname = "ymarselino-dpdns-org"
 
+# Visitor counts. An empty websiteID turns them off.
+[params.umami]
+  scriptURL = "https://stats.ymarselino.dpdns.org/script.js"
+  websiteID = "73d1f9ea-f93a-4867-b3ce-b4c6697a13cf"
+
 [outputs]
   home = ["html", "rss"]
   section = ["html"]

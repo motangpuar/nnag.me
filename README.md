@@ -49,6 +49,16 @@ Projects and posts have a "Show comments" button that loads Disqus. A link to a 
 - `comments: false` in a page hides them there.
 - Moderate at https://ymarselino-dpdns-org.disqus.com/admin/
 
+## Visitor counts
+
+A self-hosted Umami counts visits, without cookies. Settings are under `[params.umami]` in `hugo/hugo.toml`.
+
+- `websiteID` names the site in Umami. Empty removes the script.
+- `scriptURL` is the address of the Umami script.
+- Only visits to the host in `baseURL` count, so `make dev` and `make serve` send nothing.
+- Events: `CV opened`, `LocalSend Install`, `LocalSend Download`, `GitHub click`. The listener is at the end of `hugo/assets/js/site.js`.
+- A link from another site straight to `/cv.pdf` is not counted, because a PDF runs no script.
+
 ## Deploy
 
 1. Copy `ansible/inventory/hosts.example.yml` to `hosts.yml` and set the host.

@@ -114,3 +114,17 @@ if (comments) {
   button.addEventListener('click', load);
   if (/^#comment(s$|-\d+)/.test(location.hash)) load();
 }
+
+// Report clicks on the CV, the LocalSend buttons and GitHub links to Umami. Each click counts once.
+const report = (e) => {
+  const a = e.target.closest?.('a[href]');
+  if (!a || e.button > 1) return;
+  const url = new URL(a.href);
+  if (url.origin === location.origin && url.pathname === '/cv.pdf') window.umami?.track('CV opened');
+  else if (a.matches('.actions a[href="#install"]')) window.umami?.track('LocalSend Install');
+  else if (url.hostname !== 'github.com') return;
+  else if (url.pathname.endsWith('/kde-applet-localsend/releases/latest')) window.umami?.track('LocalSend Download');
+  else window.umami?.track('GitHub click', { url: a.href });
+};
+document.addEventListener('click', report);
+document.addEventListener('auxclick', report);
