@@ -1,0 +1,7 @@
+# Copy to hosts.yml. Git ignores hosts.yml because this repository is public.
+web:
+  hosts:
+    my-server:
+      ansible_host: 192.0.2.10
+      ansible_user: me
+      site_port: 1313

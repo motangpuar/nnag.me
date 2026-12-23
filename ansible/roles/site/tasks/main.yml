@@ -1,0 +1,52 @@
+---
+- name: Copy the image
+  ansible.builtin.copy:
+    src: "{{ site_archive }}"
+    dest: "/tmp/{{ site_name }}.tar"
+    mode: "0600"
+  changed_when: false
+
+- name: Load the image
+  ansible.builtin.command:
+    argv: [podman, load, --quiet, --input, "/tmp/{{ site_name }}.tar"]
+  changed_when: false
+
+- name: Delete the copied archive
+  ansible.builtin.file:
+    path: "/tmp/{{ site_name }}.tar"
+    state: absent
+  changed_when: false
+
+- name: Create the unit folder
+  ansible.builtin.file:
+    path: "{{ site_unit_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Write the container unit
+  ansible.builtin.template:
+    src: site.container.j2
+    dest: "{{ site_unit_dir }}/{{ site_name }}.container"
+    mode: "0644"
+  register: site_unit
+
+- name: Start the site
+  ansible.builtin.systemd_service:
+    name: "{{ site_name }}.service"
+    scope: user
+    daemon_reload: true
+    state: "{{ 'restarted' if site_unit is changed else 'started' }}"
+
+- name: Wait for the homepage
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ site_port }}/"
+  register: site_home
+  until: site_home.status == 200
+  retries: 10
+  delay: 1
+
+- name: Delete older images of this site
+  ansible.builtin.command:
+    argv: [podman, image, prune, --force, --filter, label=app=personal-blog]
+  register: site_prune
+  changed_when: site_prune.stdout | length > 0

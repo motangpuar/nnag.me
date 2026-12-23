@@ -1,0 +1,46 @@
+---
+- name: Build the site image on this machine
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    repo: "{{ playbook_dir }}/../.."
+  tasks:
+    - name: Create a temporary folder
+      ansible.builtin.tempfile:
+        state: directory
+      register: site_tmp
+      changed_when: false
+
+    - name: Build the image
+      ansible.builtin.command:
+        argv: [podman, build, --quiet, --tag, localhost/personal-blog:latest, "{{ repo }}"]
+      register: site_build
+      changed_when: false
+
+    - name: Export the image
+      ansible.builtin.command:
+        argv: [podman, save, --quiet, --output, "{{ site_tmp.path }}/site.tar", localhost/personal-blog:latest]
+      changed_when: false
+
+- name: Run the site
+  hosts: web
+  gather_facts: true
+  tasks:
+    - name: Deploy the container
+      ansible.builtin.include_role:
+        name: site
+      vars:
+        site_archive: "{{ hostvars.localhost.site_tmp.path }}/site.tar"
+        site_image_id: "{{ hostvars.localhost.site_build.stdout_lines | last }}"
+
+- name: Clean up on this machine
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Remove the temporary folder
+      ansible.builtin.file:
+        path: "{{ site_tmp.path }}"
+        state: absent
+      changed_when: false

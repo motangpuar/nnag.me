@@ -1,0 +1,9 @@
+---
+- name: Remove the site
+  hosts: web
+  gather_facts: true
+  tasks:
+    - name: Remove the container, its unit and its image
+      ansible.builtin.include_role:
+        name: site
+        tasks_from: teardown

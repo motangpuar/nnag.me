@@ -1,0 +1,20 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Personal website
+
+[Container]
+ContainerName={{ site_name }}
+Image={{ site_image_id }}
+Pull=never
+PublishPort={{ site_bind }}:{{ site_port }}:8080
+ReadOnly=true
+DropCapability=ALL
+NoNewPrivileges=true
+Tmpfs=/data
+Tmpfs=/config
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

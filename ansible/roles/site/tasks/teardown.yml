@@ -1,0 +1,34 @@
+---
+- name: Look for the container unit
+  ansible.builtin.stat:
+    path: "{{ site_unit_dir }}/{{ site_name }}.container"
+  register: site_unit
+
+- name: Stop the site
+  ansible.builtin.systemd_service:
+    name: "{{ site_name }}.service"
+    scope: user
+    state: stopped
+  when: site_unit.stat.exists
+
+- name: Delete the container unit
+  ansible.builtin.file:
+    path: "{{ site_unit_dir }}/{{ site_name }}.container"
+    state: absent
+
+- name: Reload systemd
+  ansible.builtin.systemd_service:
+    scope: user
+    daemon_reload: true
+
+- name: Delete the image
+  ansible.builtin.command:
+    argv: [podman, image, rm, --ignore, localhost/personal-blog:latest]
+  register: site_rm
+  changed_when: site_rm.stdout | length > 0
+
+- name: Delete older images of this site
+  ansible.builtin.command:
+    argv: [podman, image, prune, --force, --filter, label=app=personal-blog]
+  register: site_prune
+  changed_when: site_prune.stdout | length > 0
