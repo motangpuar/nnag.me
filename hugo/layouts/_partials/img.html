@@ -1,0 +1,11 @@
+{{- /* Responsive image. Args: res, alt, sizes, eager */ -}}
+{{- $r := .res -}}
+{{- if eq $r.MediaType.SubType "svg" -}}
+<img src="{{ $r.RelPermalink }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+{{- else -}}
+{{- $set := slice -}}
+{{- range slice 480 960 1440 -}}{{- if lt . $r.Width -}}{{- $set = $set | append (printf "%s %dw" ($r.Resize (printf "%dx webp" .)).RelPermalink .) -}}{{- end -}}{{- end -}}
+{{- $full := $r.Resize (printf "%dx webp" $r.Width) -}}
+{{- $set = $set | append (printf "%s %dw" $full.RelPermalink $r.Width) -}}
+<img src="{{ $full.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="{{ .alt }}"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+{{- end -}}

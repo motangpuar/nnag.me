@@ -1,0 +1,7 @@
+# The graphic on the homepage and in the thesis article.
+- { icon: build,   name: "Build",    text: "Jenkins finishes a new 5G base station build and sends a test description to the rApp, the program that runs the test." }
+- { icon: request, name: "Request",  text: "The rApp turns the description into deployment requests: which site, which charts, which CPU cores." }
+- { icon: deploy,  name: "Deploy",   text: "The NFO module installs the base station with Helm on a StarlingX or OKD cluster." }
+- { icon: radio,   name: "Transmit", text: "A phone starts iperf traffic over the air through a real radio unit." }
+- { icon: measure, name: "Measure",  text: "A container on the same server records CPU and memory use while the traffic runs." }
+- { icon: report,  name: "Report",   text: "The results go back to the pipeline. No operator touched the cluster." }

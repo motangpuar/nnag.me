@@ -1,0 +1,25 @@
+{{- $page := . -}}
+<header class="masthead wrap nameplate-row">
+  <span class="utility">{{ site.Params.location }}</span>
+  <a class="nameplate" href="/">{{ site.Params.brand }}</a>
+  <span class="utility utility-links">
+    <a href="{{ site.Params.github }}">GitHub</a>
+    <a href="{{ site.Params.linkedin }}">LinkedIn</a>
+    <a href="mailto:{{ site.Params.email }}">Email</a>
+  </span>
+</header>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="/" tabindex="-1" aria-hidden="true">{{ site.Params.brand }}</a>
+    <ul>
+      {{- range site.Menus.main }}
+      {{- if and (eq .Name "Career") (where site.RegularPages "Section" "posts") }}
+      <li><a href="/posts/"{{ if eq $page.Section "posts" }} aria-current="true"{{ end }}>Writing</a></li>
+      {{- end }}
+      {{- $here := and .Page (or (eq $page .Page) (and .Page.IsSection (eq $page.Section .Page.Section))) }}
+      <li><a href="{{ .URL }}"{{ if $here }} aria-current="{{ if eq $page .Page }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- if .IsPage }}<div class="progress" aria-hidden="true"></div>{{ end }}
+</nav>

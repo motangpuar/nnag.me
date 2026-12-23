@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{- $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+{{- $thesis := site.GetPage "/projects/smo-o2" }}
+<div class="wrap front">
+  <section class="profile">
+    {{- with site.Params.portrait }}{{ with resources.Get . }}
+    <img class="portrait" src="{{ (.Resize "420x webp").RelPermalink }}" width="420" height="{{ div (mul .Height 420) .Width }}" alt="Portrait of {{ site.Title }} drawn in ink dots">
+    {{- end }}{{ end }}
+    <h1>{{ site.Params.role }}</h1>
+    <p>{{ site.Params.intro }}</p>
+    <p class="actions"><a class="btn" href="/cv.pdf">Read my CV</a><a class="more" href="/about/">About me</a></p>
+  </section>
+  {{- range first 1 $projects }}
+  {{ partial "story.html" (dict "page" . "class" "lead" "image" true "eager" true "sizes" "(min-width: 1000px) 640px, 100vw") }}
+  {{- end }}
+  <section class="rail">
+    {{- range after 1 $projects }}
+    {{ partial "story.html" (dict "page" . "class" "small" "image" false) }}
+    {{- end }}
+    <a class="more" href="/projects/">All projects</a>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Inside the thesis</p>
+    <h2>How a 5G test runs with no operator</h2>
+    {{ partial "pipeline.html" . }}
+    {{- with $thesis }}<a class="more" href="{{ .RelPermalink }}">Read the thesis project</a>{{ end }}
+  </div>
+</section>
+
+{{- with first 3 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<section class="wrap block">
+  <h2 class="block-title"><a href="/posts/">Writing</a></h2>
+  <div class="cards">{{ range . }}<article class="story"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p class="deck">{{ .Params.summary }}</p></article>{{ end }}</div>
+</section>
+{{- end }}
+
+<div class="wrap split">
+  <section class="block">
+    <h2 class="block-title"><a href="/about/#career">Career</a></h2>
+    {{ partial "timeline.html" hugo.Data.career }}
+  </section>
+  <div>
+    <section class="block">
+      <h2 class="block-title"><a href="/about/#papers">Papers</a></h2>
+      {{ partial "papers.html" . }}
+    </section>
+    <section class="block">
+      <h2 class="block-title"><a href="/projects/#tools">Smaller Tools</a></h2>
+      {{ partial "tools.html" . }}
+    </section>
+  </div>
+</div>
+{{ end }}

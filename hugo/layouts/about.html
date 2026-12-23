@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  <div class="about">
+    <div class="prose">{{ .Content }}</div>
+    <aside class="profile">
+      {{- with site.Params.portrait }}{{ with resources.Get . }}
+      <img class="portrait" src="{{ (.Resize "420x webp").RelPermalink }}" width="420" height="{{ div (mul .Height 420) .Width }}" alt="Portrait of {{ site.Title }} drawn in ink dots">
+      {{- end }}{{ end }}
+      <p class="actions"><a class="btn" href="/cv.pdf">Read my CV</a></p>
+      <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a><br><a href="{{ site.Params.linkedin }}">LinkedIn</a><br><a href="{{ site.Params.github }}">GitHub</a><br><a href="https://gerrit.o-ran-sc.org/r/q/owner:m11202819@gapps.ntust.edu.tw">O-RAN SC contributions</a></p>
+    </aside>
+  </div>
+  <section class="block" id="career"><h2 class="block-title">Career</h2>{{ partial "timeline.html" hugo.Data.career }}</section>
+  <section class="block"><h2 class="block-title">Education</h2>{{ partial "timeline.html" hugo.Data.education }}</section>
+  <section class="block" id="papers"><h2 class="block-title">Papers</h2>{{ partial "papers.html" . }}</section>
+</div>
+{{ end }}

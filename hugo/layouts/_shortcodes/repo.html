@@ -1,0 +1,1 @@
+<a class="repo" href="{{ .Get "url" }}"><strong>{{ .Get "name" }}</strong><span>{{ .Get "desc" }}</span>{{ with .Get "tags" }}<em>{{ delimit (split . ",") ", " }}</em>{{ end }}</a>

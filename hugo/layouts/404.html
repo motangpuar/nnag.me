@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head"><h1>Page not found</h1><p>The page moved or never existed. These are the projects on this site.</p></header>
+  <div class="cards">{{ range (where site.RegularPages "Section" "projects").ByWeight }}{{ partial "story.html" (dict "page" . "class" "small" "image" true "sizes" "400px") }}{{ end }}</div>
+</div>
+{{ end }}

@@ -1,0 +1,11 @@
+{{- /* Teaser for one project. Args: page, class, image, sizes, eager */ -}}
+{{- $p := .page -}}
+<article class="story {{ .class }}">
+  {{- $cover := "" }}{{ with $p.Params.cover }}{{ $cover = $p.Resources.Get . }}{{ end }}
+  {{- if and .image $cover }}
+  <a class="story-img" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "img.html" (dict "res" $cover "alt" "" "sizes" .sizes "eager" .eager) }}</a>
+  {{- end }}
+  <p class="kicker">{{ $p.Params.eyebrow }}</p>
+  <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+  <p class="deck">{{ $p.Params.summary }}</p>
+</article>

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head"><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>
+  <div class="index">
+    {{- range cond (eq .Section "posts") .RegularPages.ByDate.Reverse .RegularPages.ByWeight }}
+    {{ partial "story.html" (dict "page" . "class" "row" "image" true "sizes" "(min-width: 760px) 380px, 100vw") }}
+    {{- else }}
+    <p>Nothing published here yet. <a class="more" href="/projects/">See the projects</a></p>
+    {{- end }}
+  </div>
+  {{- if eq .Section "projects" }}
+  <section class="block" id="tools">
+    <h2 class="block-title">Smaller Tools</h2>
+    {{ partial "tools.html" . }}
+    <a class="more" href="{{ site.Params.github }}?tab=repositories">All repositories on GitHub</a>
+  </section>
+  {{- end }}
+</div>
+{{ end }}
